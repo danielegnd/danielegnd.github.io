@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>腾讯轻量级服务器_云服务器入门选择_轻量应用服务器配置指南</title>
+<meta name="description" content="腾讯轻量级服务器面向个人站长、开发者与中小企业，提供开箱即用的云主机、预装镜像、弹性带宽与安全防护，覆盖建站、部署与运维场景。">
+<meta name="keywords" content="腾讯轻量级服务器,轻量应用服务器,云服务器租用,建站服务器,弹性带宽">
+<meta name="theme-color" content="#0f4c8a">
+<link rel="canonical" href="https://lighthouse.example.com/">
+<meta property="og:title" content="腾讯轻量级服务器_云服务器入门选择_轻量应用服务器配置指南">
+<meta property="og:description" content="面向个人站长与中小企业的腾讯轻量级服务器选择指南，含配置对比、建站流程与常见问题。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "腾讯轻量级服务器",
+  "url": "https://lighthouse.example.com/",
+  "description": "腾讯轻量级服务器提供预装镜像、弹性带宽与安全防护，适合建站、部署与轻量运维场景。",
+  "foundingDate": "2019",
+  "areaServed": "中国大陆",
+  "sameAs": ["https://cloud.example.com/lighthouse"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "腾讯轻量级服务器",
+  "url": "https://lighthouse.example.com/",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://lighthouse.example.com/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"腾讯轻量级服务器适合哪些场景？","acceptedAnswer":{"@type":"Answer","text":"适合个人博客、企业官网、小程序后端、测试环境与轻量 API 服务，配置简单、按需弹性扩缩。"}},
+    {"@type":"Question","name":"轻量级服务器与传统云服务器有什么区别？","acceptedAnswer":{"@type":"Answer","text":"轻量级服务器将 CPU、内存、带宽与流量打包成固定套餐，预装常用镜像，管理入口更集中；传统云服务器可按组件自由组合，适合复杂架构。"}},
+    {"@type":"Question","name":"需要自己配置防火墙吗？","acceptedAnswer":{"@type":"Answer","text":"控制台内置防火墙规则可视化配置，默认放行常用端口，可按需增删规则并查看拦截记录。"}}
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#0f4c8a;
+  --brand-2:#1a6fc4;
+  --accent:#00b3a4;
+  --ink:#16202b;
+  --muted:#5a6b7c;
+  --line:#dfe7ef;
+  --bg:#f5f8fc;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(15,76,138,.08);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,1.05vw,17px);
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-2);text-decoration:none;}
+a:hover,a:focus{text-decoration:underline;}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+.wrap{width:min(1180px,92vw);margin:0 auto;}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:saturate(180%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;}
+.logo{
+  font-weight:800;font-size:1.15rem;letter-spacing:.5px;color:var(--brand);
+  display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+}
+.logo .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--brand-2),var(--accent));display:inline-block;}
+.nav{margin-left:auto;display:flex;align-items:center;gap:.2rem;}
+.nav a{
+  padding:.45rem .75rem;border-radius:9px;color:var(--ink);font-size:.94rem;
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus,.nav a.active{background:#e8f1fb;color:var(--brand);text-decoration:none;}
+.search-box{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;padding:.2rem .5rem;background:#fff;}
+.search-box input{border:0;outline:none;width:9rem;font-size:.9rem;padding:.25rem;color:var(--ink);background:transparent;}
+.search-box button{border:0;background:var(--brand);color:#fff;border-radius:8px;padding:.3rem .6rem;font-size:.8rem;cursor:pointer;}
+.search-box button:hover{background:var(--brand-2);}
+.nav-toggle{
+  display:none;margin-left:auto;border:1px solid var(--line);background:#fff;color:var(--brand);
+  border-radius:10px;padding:.4rem .7rem;font-size:1rem;cursor:pointer;
+}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#0d3f73 0%,#0f4c8a 45%,#1a6fc4 100%);
+  color:#eaf3ff;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;width:60vw;height:60vw;
+  background:radial-gradient(circle at center,rgba(0,179,164,.35),transparent 62%);
+  border-radius:50%;pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.2rem;align-items:center;padding:3.6rem 0 4rem;position:relative;z-index:1;}
+.hero h1{font-size:clamp(1.6rem,3.2vw,2.5rem);line-height:1.3;margin:0 0 1rem;letter-spacing:.5px;}
+.hero p{color:#c8ddf5;margin:0 0 1.4rem;max-width:38rem;}
+.badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#dff1ff;padding:.25rem .8rem;border-radius:999px;font-size:.82rem;margin-bottom:1rem;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.7rem 1.3rem;border-radius:11px;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#0a9d92);color:#02231f;box-shadow:0 8px 22px rgba(0,179,164,.35);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,179,164,.45);text-decoration:none;}
+.btn-ghost{background:rgba(255,255,255,.1);color:#eaf3ff;border-color:rgba(255,255,255,.4);}
+.btn-ghost:hover{background:rgba(255,255,255,.2);text-decoration:none;}
+.hero-visual{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);
+  border-radius:18px;padding:1.1rem;box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+.hero-visual img{border-radius:12px;}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.4rem;}
+.hero-stats div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:.7rem;text-align:center;}
+.hero-stats strong{display:block;font-size:1.25rem;color:#fff;}
+.hero-stats span{font-size:.78rem;color:#b8d3ee;}
+
+/* sections */
+section{padding:3.4rem 0;}
+.section-head{max-width:46rem;margin-bottom:1.8rem;}
+.section-head h2{font-size:clamp(1.35rem,2.3vw,1.85rem);margin:0 0 .6rem;color:var(--ink);}
+.section-head p{color:var(--muted);margin:0;}
+.eyebrow{color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:2px;text-transform:uppercase;}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s,border-color .22s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 38px rgba(15,76,138,.15);border-color:#bcd6f0;}
+.card h3{margin:.2rem 0 .5rem;font-size:1.08rem;color:var(--brand);}
+.card p{margin:0 0 .8rem;color:var(--muted);font-size:.93rem;}
+.card .price{font-size:1.35rem;font-weight:800;color:var(--ink);margin:auto 0 .2rem;}
+.card .price small{font-size:.8rem;color:var(--muted);font-weight:500;}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.7rem;}
+.tag{background:#eaf3ff;color:var(--brand);border-radius:999px;padding:.12rem .6rem;font-size:.76rem;border:1px solid #cfe2f7;}
+
+/* filter bar */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.2rem;}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;
+  padding:.35rem .95rem;font-size:.86rem;cursor:pointer;transition:.18s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand);}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand);}
+.search-result-note{font-size:.86rem;color:var(--muted);margin-left:auto;}
+
+/* scenario split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;}
+.split img{border-radius:16px;box-shadow:var(--shadow);}
+.split ul{margin:0;padding-left:1.1rem;color:var(--muted);}
+.split li{margin-bottom:.5rem;}
+.split h3{margin:0 0 .7rem;color:var(--brand);}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.1rem;counter-reset:step;}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;position:relative;}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;top:-14px;left:1.1rem;width:32px;height:32px;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;
+  display:grid;place-items:center;font-weight:700;font-size:.9rem;box-shadow:0 6px 16px rgba(15,76,138,.3);
+}
+.step h3{margin:.9rem 0 .4rem;font-size:1rem;color:var(--ink);}
+.step p{margin:0;color:var(--muted);font-size:.9rem;}
+
+/* article list */
+.articles{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;}
+.article{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.22s;}
+.article:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(15,76,138,.13);}
+.article img{aspect-ratio:16/9;object-fit:cover;width:100%;}
+.article-body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;flex:1;}
+.article-body h3{font-size:1.02rem;margin:0 0 .45rem;color:var(--ink);}
+.article-body p{color:var(--muted);font-size:.9rem;margin:0 0 .8rem;}
+.meta{display:flex;align-items:center;gap:.6rem;font-size:.78rem;color:#8194a6;margin-top:auto;flex-wrap:wrap;}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.22rem .6rem;
+  font-size:.78rem;color:var(--muted);cursor:pointer;transition:.18s;display:inline-flex;gap:.3rem;align-items:center;
+}
+.icon-btn:hover{border-color:var(--brand-2);color:var(--brand);}
+.icon-btn.liked{background:#ffeef1;border-color:#ffb9c6;color:#c9184a;}
+.icon-btn.saved{background:#e9fbf8;border-color:#9fe3da;color:#0a7c72;}
+.read-more{align-self:flex-start;font-weight:600;font-size:.88rem;margin-top:.6rem;}
+
+/* faq */
+.faq{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:.7rem;}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;font-size:1rem;font-weight:600;
+  color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{background:#f2f8ff;}
+.faq-q .plus{color:var(--brand-2);font-size:1.2rem;transition:transform .22s;}
+.faq-item.open .faq-q .plus{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--muted);font-size:.93rem;}
+.faq-a p{padding:0 1.1rem 1rem;margin:0;}
+.faq-item.open .faq-a{max-height:320px;}
+
+/* cta band */
+.cta-band{
+  background:linear-gradient(120deg,#0d3f73,#1a6fc4);
+  color:#eaf3ff;border-radius:20px;padding:2.4rem;display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+  box-shadow:0 24px 50px rgba(15,76,138,.28);
+}
+.cta-band h2{margin:0 0 .6rem;font-size:clamp(1.3rem,2.2vw,1.75rem);color:#fff;}
+.cta-band p{margin:0;color:#c2dbf5;}
+.cta-actions{display:flex;flex-direction:column;gap:.7rem;}
+
+/* footer */
+.site-footer{background:#0b2a4a;color:#a9c4e2;padding:2.6rem 0 1.4rem;margin-top:2rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:1.6rem;}
+.footer-grid h4{color:#fff;font-size:.95rem;margin:0 0 .8rem;}
+.footer-grid ul{list-style:none;margin:0;padding:0;}
+.footer-grid li{margin-bottom:.45rem;font-size:.88rem;}
+.footer-grid a{color:#a9c4e2;}
+.footer-grid a:hover{color:#fff;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;}
+
+/* toast + back to top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#0b2a4a;color:#fff;padding:.65rem 1.1rem;border-radius:10px;font-size:.88rem;
+  box-shadow:0 12px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.28s;z-index:80;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;display:grid;place-items:center;
+  box-shadow:0 10px 26px rgba(15,76,138,.35);opacity:0;pointer-events:none;transition:.25s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{background:var(--brand-2);}
+
+/* media queries */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;padding:2.6rem 0 3rem;}
+  .hero-stats{grid-template-columns:repeat(3,1fr);}
+  .cta-band{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .split{grid-template-columns:1fr;}
+}
+@media (max-width:768px){
+  .nav{
+    display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;
+    align-items:stretch;padding:.6rem;border-bottom:1px solid var(--line);box-shadow:0 12px 26px rgba(15,76,138,.12);
+  }
+  .nav.open{display:flex;}
+  .nav a{padding:.65rem .9rem;}
+  .nav-toggle{display:inline-flex;}
+  .search-box{display:none;}
+  .search-box.mobile{display:flex;width:100%;margin:.3rem 0;}
+  .hero-stats{grid-template-columns:1fr 1fr;}
+  section{padding:2.4rem 0;}
+  .footer-grid{grid-template-columns:1fr;}
+  .cta-band{padding:1.6rem;}
+  body{font-size:15px;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="腾讯轻量级服务器首页"><span class="dot"></span>腾讯轻量级服务器</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#advantages" class="active">核心优势</a>
+      <a href="#plans">配置方案</a>
+      <a href="#scenarios">适用场景</a>
+      <a href="#steps">上云步骤</a>
+      <a href="#insights">行业观察</a>
+      <a href="#faq">常见问题</a>
+      <div class="search-box">
+        <label class="sr-only" for="searchInput">搜索页面内容</label>
+        <input id="searchInput" type="search" placeholder="搜索配置或场景">
+        <button id="searchBtn" type="button">搜索</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">轻量应用 · 开箱即用 · 弹性可扩</span>
+        <h1 id="heroTitle">腾讯轻量级服务器：把复杂上云变简单</h1>
+        <p>腾讯轻量级服务器将计算、存储、带宽与流量打包为清晰套餐，预装建站、数据库与开发环境镜像，控制台一站式完成域名解析、防火墙、快照与监控，让个人站长、创业团队与中小企业用更小的运维成本上线业务。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#plans">查看配置方案</a>
+          <a class="btn btn-ghost" href="#steps">了解上云步骤</a>
+        </div>
+        <div class="hero-stats" aria-label="服务数据概览">
+          <div><strong>3 分钟</strong><span>镜像部署上线</span></div>
+          <div><strong>99.95%</strong><span>可用性目标</span></div>
+          <div><strong>多地域</strong><span>就近接入节点</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=70" alt="腾讯轻量级服务器机房网络设备与云主机部署场景" width="900" height="600" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <section id="advantages" aria-labelledby="advTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Core Advantages</p>
+        <h2 id="advTitle">为什么越来越多团队选择腾讯轻量级服务器</h2>
+        <p>相比从零拼装的云服务器，腾讯轻量级服务器将常用能力前置到套餐与镜像中，减少选型与调优的沟通成本，同时保留升级扩容的空间。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="tags"><span class="tag">开箱即用</span></div>
+          <h3>预装镜像省去环境搭建</h3>
+          <p>WordPress、Typecho、宝塔面板、Node.js、Python、MySQL 等常用镜像一键部署，腾讯轻量级服务器让新手也能在几分钟内跑通第一个站点。</p>
+        </article>
+        <article class="card">
+          <div class="tags"><span class="tag">弹性带宽</span></div>
+          <h3>流量与带宽随业务伸缩</h3>
+          <p>套餐内自带月流量与峰值带宽，遇到活动推广或流量波峰可在控制台及时调整，腾讯轻量级服务器的弹性能力帮助小团队平稳度过访问高峰。</p>
+        </article>
+        <article class="card">
+          <div class="tags"><span class="tag">安全防护</span></div>
+          <h3>可视化防火墙与风险提醒</h3>
+          <p>端口放行、来源限制、登录告警与快照回滚集中在同一面板，腾讯轻量级服务器降低误操作风险，让安全配置不再依赖命令行经验。</p>
+        </article>
+        <article class="card">
+          <div class="tags"><span class="tag">统一控制台</span></div>
+          <h3>域名、解析、监控一处管理</h3>
+          <p>解析绑定、证书部署、实例监控与账单查看同屏呈现，腾讯轻量级服务器减少在多套后台之间来回切换的碎片时间。</p>
+        </article>
+        <article class="card">
+          <div class="tags"><span class="tag">运维友好</span></div>
+          <h3>快照与备份降低试错成本</h3>
+          <p>升级前打一个快照，配置出错即可快速回滚。腾讯轻量级服务器把备份动作变成几次点击，特别适合缺少专职运维的小型团队。</p>
+        </article>
+        <article class="card">
+          <div class="tags"><span class="tag">清晰计费</span></div>
+          <h3>套餐包月，预算更容易预估</h3>
+          <p>CPU、内存、系统盘与流量打包计价，账单结构直观。腾讯轻量级服务器便于财务按项目周期核算，也便于技术团队控制试错成本。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans" aria-labelledby="plansTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Plans</p>
+        <h2 id="plansTitle">腾讯轻量级服务器配置方案怎么挑</h2>
+        <p>先确定网站类型与预估访问量，再回头看 CPU、内存与流量。下面的方案按常见使用强度划分，可按标签筛选快速定位。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="按场景筛选配置方案">
+        <button class="chip active" data-filter="all" type="button">全部方案</button>
+        <button class="chip" data-filter="site" type="button">建站博客</button>
+        <button class="chip" data-filter="app" type="button">应用后端</button>
+        <button class="chip" data-filter="test" type="button">测试环境</button>
+        <span class="search-result-note" id="filterNote">共 6 个方案</span>
+      </div>
+
+      <div class="cards" id="planList">
+        <article class="card" data-cat="site">
+          <div class="tags"><span class="tag">建站博客</span><span class="tag">入门</span></div>
+          <h3>个人站点起步款</h3>
+          <p>适合个人博客、作品集与小型展示页，静态资源少、访问集中在白天，腾讯轻量级服务器的基础带宽即可覆盖日常浏览。</p>
+          <p class="price">入门套餐 <small>低门槛月付</small></p>
+        </article>
+        <article class="card" data-cat="site">
+          <div class="tags"><span class="tag">建站博客</span><span class="tag">企业官网</span></div>
+          <h3>企业官网标准款</h3>
+          <p>面向公司官网与产品介绍站，需要后台管理、表单收集与图片展示，建议选择更高内存与系统盘余量以容纳插件与缓存组件。</p>
+          <p class="price">标准套餐 <small>胜任图文站</small></p>
+        </article>
+        <article class="card" data-cat="app">
+          <div class="tags"><span class="tag">应用后端</span><span class="tag">Node.js</span></div>
+          <h3>轻量接口服务款</h3>
+          <p>运行小型 API、定时任务与消息处理脚本，腾讯轻量级服务器的稳定网络与低延迟解析适合与小程序、公众号后端配合。</p>
+          <p class="price">进阶套餐 <small>适合常驻服务</small></p>
+        </article>
+        <article class="card" data-cat="app">
+          <div class="tags"><span class="tag">应用后端</span><span class="tag">数据库</span></div>
+          <h3>带数据库的完整业务款</h3>
+          <p>同机部署应用与数据库，需要充足内存避免频繁磁盘交换。访问量增长后建议拆分数据库实例，保持腾讯轻量级服务器扩展余地。</p>
+          <p class="price">高配套餐 <small>内存更宽裕</small></p>
+        </article>
+        <article class="card" data-cat="test">
+          <div class="tags"><span class="tag">测试环境</span><span class="tag">按需</span></div>
+          <h3>开发测试沙箱款</h3>
+          <p>用于功能联调、版本预发与持续集成验证，使用频率不确定。快照回滚和套餐升降配能显著压缩腾讯轻量级服务器的测试成本。</p>
+          <p class="price">灵活套餐 <small>用完可释放</small></p>
+        </article>
+        <article class="card" data-cat="app test">
+          <div class="tags"><span class="tag">多项目</span><span class="tag">容器</span></div>
+          <h3>多容器编排款</h3>
+          <p>在单台实例运行多个容器，通过反向代理分发到不同服务。选购腾讯轻量级服务器时优先关注内存与磁盘 IO，避免容器争抢资源。</p>
+          <p class="price">大规格套餐 <small>多服务共存</small></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="scenarios" aria-labelledby="sceneTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Scenarios</p>
+        <h2 id="sceneTitle">腾讯轻量级服务器在不同场景中的落地方式</h2>
+        <p>同一台实例，用途不同，侧重点也不同。下面把常见场景拆开，说明配置选择、常见问题与优化建议。</p>
+      </div>
+      <div class="split" style="margin-bottom:2.4rem;">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=70" alt="开发者在笔记本电脑上编写代码并部署腾讯轻量级服务器上线的场景" width="900" height="600" loading="lazy">
+        <div>
+          <h3>个人博客与作品集站点</h3>
+          <p>博客类站点的特点是内容量逐步累积、访问分布相对均匀、突发流量少。腾讯轻量级服务器的预装建站镜像可以把主题、缓存插件与伪静态规则一并准备好。</p>
+          <ul>
+            <li>开启对象存储或图片压缩，降低带宽消耗。</li>
+            <li>启用整站缓存插件，减少数据库查询压力。</li>
+            <li>定期更新系统与插件版本，保留快照以便回退。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="split">
+        <div>
+          <h3>中小企业官网与营销落地页</h3>
+          <p>企业官网更看重稳定与可维护性，页面通常包含产品介绍、案例展示与咨询表单。选择腾讯轻量级服务器时，建议为系统盘预留空间，方便存放日志与上传附件。</p>
+          <ul>
+            <li>配置 HTTPS 证书自动续期，避免过期提醒遗漏。</li>
+            <li>把表单提交接入邮件或即时通知，减少线索流失。</li>
+            <li>为关键页面设置监控告警，异常时第一时间响应。</li>
+          </ul>
+        </div>
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=70" alt="企业官网数据分析图表与腾讯轻量级服务器监控面板" width="900" height="600" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="steps" aria-labelledby="stepsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Workflow</p>
+        <h2 id="stepsTitle">四步完成腾讯轻量级服务器的建站部署</h2>
+        <p>从选型到上线，流程并不复杂。按下面的顺序推进，可以避免大部分新手常见的坑。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>明确用途与预算</h3>
+          <p>先写清网站类型、预估日访问量、是否需要数据库与后台管理，再对应配置档位，避免一开始就买过高规格。</p>
+        </article>
+        <article class="step">
+          <h3>选择地域与镜像</h3>
+          <p>地域尽量靠近主要访问人群，镜像选择与业务匹配的系统模板。腾讯轻量级服务器的镜像市场覆盖建站、开发与运维常用组合。</p>
+        </article>
+        <article class="step">
+          <h3>配置解析与防火墙</h3>
+          <p>绑定域名、添加解析记录，按需放行端口。控制台内置规则可随时调整，生效快，适合反复核对。</p>
+        </article>
+        <article class="step">
+          <h3>部署、监控与备份</h3>
+          <p>上传程序或一键安装应用，配置日志与监控指标，并设置定期快照。稳定运行后再考虑向更高配置平滑升级。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="insights" aria-labelledby="insightsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Insights</p>
+        <h2 id="insightsTitle">轻量云主机采购与运维观察</h2>
+        <p>围绕腾讯轻量级服务器的选型、成本与日常运维，整理了近期较受关注的几类话题，点击标题可查看更多内容。</p>
+      </div>
+      <div class="articles" id="articleList">
+        <article class="article" data-cat="选型">
+          <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=70" alt="腾讯轻量级服务器规格对比与选型分析配图" width="800" height="450" loading="lazy">
+          <div class="article-body">
+            <div class="tags"><span class="tag">选型</span></div>
+            <h3>流量包模式是否适合你的站点</h3>
+            <p>流量包模式把可预期的成本锁定，适合图文与接口类站点。本文从页面大小、访问频次与资源体积三个角度估算月流量，帮助判断哪种套餐更稳妥。</p>
+            <div class="meta">
+              <span>2026-12-01</span>
+              <button class="icon-btn like" type="button" data-count="38" aria-label="点赞这篇文章">👍 <span>38</span></button>
+              <button class="icon-btn save" type="button" aria-label="收藏这篇文章">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="article" data-cat="运维">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=70" alt="服务器电路板与腾讯轻量级服务器性能调优示意" width="800" height="450" loading="lazy">
+          <div class="article-body">
+            <div class="tags"><span class="tag">运维</span></div>
+            <h3>内存吃紧时的五个调整思路</h3>
+            <p>实例内存接近瓶颈时，先看进程占用，再看数据库缓存与定时任务重叠时间。调整 PHP-FPM 进程数、启用页面缓存与拆分数据库，往往是见效最快的组合。</p>
+            <div class="meta">
+              <span>2026-11-26</span>
+              <button class="icon-btn like" type="button" data-count="52" aria-label="点赞这篇文章">👍 <span>52</span></button>
+              <button class="icon-btn save" type="button" aria-label="收藏这篇文章">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="article" data-cat="安全">
+          <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=70" alt="网络安全防护与腾讯轻量级服务器防火墙配置界面示意" width="800" height="450" loading="lazy">
+          <div class="article-body">
+            <div class="tags"><span class="tag">安全</span></div>
+            <h3>端口开放的最小化原则</h3>
+            <p>只放行业务必需端口，管理端口尽量限制来源，配合密钥登录与失败次数限制，可以显著降低被扫描爆破的概率。快照让安全调整有了退路。</p>
+            <div class="meta">
+              <span>2026-11-18</span>
+              <button class="icon-btn like" type="button" data-count="44" aria-label="点赞这篇文章">👍 <span>44</span></button>
+              <button class="icon-btn save" type="button" aria-label="收藏这篇文章">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="article" data-cat="选型 运维">
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=70" alt="云服务数据中心与腾讯轻量级服务器升级扩容示意" width="800" height="450" loading="lazy">
+          <div class="article-body">
+            <div class="tags"><span class="tag">扩容</span></div>
+            <h3>业务增长后如何平滑升级</h3>
+            <p>先把数据与配置清单理清，再执行快照与迁移。腾讯轻量级服务器的升降配流程简单，配合 DNS 缓存与临时维护提示，可以把中断时间压到很短。</p>
+            <div class="meta">
+              <span>2026-11-09</span>
+              <button class="icon-btn like" type="button" data-count="29" aria-label="点赞这篇文章">👍 <span>29</span></button>
+              <button class="icon-btn save" type="button" aria-label="收藏这篇文章">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 id="ctaTitle">把下一台服务器，交给腾讯轻量级服务器</h2>
+          <p>从个人博客到企业官网，从接口后端到测试沙箱，先明确需求再选配置，让每一笔投入都对应真实的业务增长。需要进一步了解方案差异，可以查看配置说明或联系顾问。</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="#plans">对比配置方案</a>
+          <a class="btn btn-ghost" href="#faq">查看常见问题</a>
+          <button class="btn btn-ghost" id="shareBtn" type="button">分享本页</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto;">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faqTitle">关于腾讯轻量级服务器的常见问题</h2>
+        <p>整理新手与中小企业最常问的几个问题，点击标题展开查看。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">腾讯轻量级服务器适合哪些场景？<span class="plus">+</span></button>
+          <div class="faq-a"><p>适合个人博客、企业官网、小程序后端、轻量 API 服务与开发测试环境。配置简单、套餐清晰、可弹性调整，能够在低成本下满足多数中小规模业务需求。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">轻量级服务器与传统云服务器有什么区别？<span class="plus">+</span></button>
+          <div class="faq-a"><p>轻量级服务器把 CPU、内存、系统盘、带宽与流量打包为固定套餐，并预装常用镜像，管理入口更集中；传统云服务器可按组件自由组合，适合复杂架构与精细化调优。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">需要自己配置防火墙吗？<span class="plus">+</span></button>
+          <div class="faq-a"><p>控制台提供可视化的防火墙规则管理，默认放行常用端口，可按需增删规则并查看记录。建议遵循最小化开放原则，管理端口尽量限制来源。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">访问量增长后能升级配置吗？<span class="plus">+</span></button>
+          <div class="faq-a"><p>可以升降配。升级前建议先创建快照并整理数据清单，必要时配合 DNS 缓存控制与维护提示，能大幅缩短业务受影响时间。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何控制每月的流量成本？<span class="plus">+</span></button>
+          <div class="faq-a"><p>压缩图片、启用缓存与 CDN、按需关闭测试实例，是控制流量成本最直接的三个动作。站内定期查看流量趋势，也能及时发现异常请求。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>腾讯轻量级服务器</h4>
+        <p style="color:#9db9d8;font-size:.9rem;margin:0;">面向个人开发者、创业团队与中小企业的轻量云主机选择与运维参考，覆盖建站、部署、安全与扩容等常见话题。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#advantages">核心优势</a></li>
+          <li><a href="#plans">配置方案</a></li>
+          <li><a href="#scenarios">适用场景</a></li>
+          <li><a href="#steps">上云步骤</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>热门内容</h4>
+        <ul>
+          <li><a href="#insights">流量包模式选型</a></li>
+          <li><a href="#insights">内存调优思路</a></li>
+          <li><a href="#insights">端口最小化原则</a></li>
+          <li><a href="#faq">常见问题解答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>使用提示</h4>
+        <ul>
+          <li>先明确用途再选配置</li>
+          <li>升级前先创建快照</li>
+          <li>开启 HTTPS 与监控告警</li>
+          <li>定期检查日志与账单</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 腾讯轻量级服务器 · 云主机部署与选型参考</span>
+      <span>页面内容仅供参考，实际配置与计费以官方控制台展示为准。</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 768){ mainNav.classList.remove('open'); navToggle.setAttribute('aria-expanded','false'); }
+    });
+  });
+
+  /* 搜索：前端提示 */
+  var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  function doSearch(){
+    var kw = searchInput.value.trim();
+    if(!kw){ showToast('请输入要搜索的配置或场景关键词'); return; }
+    var found = false;
+    document.querySelectorAll('#planList .card').forEach(function(card){
+      var txt = card.textContent;
+      var hit = txt.indexOf(kw) > -1;
+      card.style.display = hit ? '' : 'none';
+      if(hit) found = true;
+    });
+    document.querySelectorAll('#articleList .article').forEach(function(art){
+      var hit = art.textContent.indexOf(kw) > -1;
+      art.style.display = hit ? '' : 'none';
+      if(hit) found = true;
+    });
+    if(found){
+      showToast('已为“' + kw + '”筛选相关内容');
+      document.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('active'); });
+      document.getElementById('filterNote').textContent = '搜索：' + kw;
+    }else{
+      showToast('暂未找到与“' + kw + '”匹配的内容');
+      showAll();
+    }
+  }
+  function showAll(){
+    document.querySelectorAll('#planList .card, #articleList .article').forEach(function(el){ el.style.display = ''; });
+    document.getElementById('filterNote').textContent = '共 6 个方案';
+  }
+  searchBtn.addEventListener('click', doSearch);
+  searchInput.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); doSearch(); } });
+
+  /* 方案标签筛选 */
+  var chips = document.querySelectorAll('.chip');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      var f = chip.getAttribute('data-filter');
+      var visible = 0;
+      document.querySelectorAll('#planList .card').forEach(function(card){
+        var cat = card.getAttribute('data-cat') || '';
+        var show = (f === 'all') || cat.split(' ').indexOf(f) > -1;
+        card.style.display = show ? '' : 'none';
+        if(show) visible++;
+      });
+      document.querySelectorAll('#articleList .article').forEach(function(a){ a.style.display = ''; });
+      document.getElementById('filterNote').textContent = (f === 'all') ? '共 6 个方案' : ('筛选结果：' + visible + ' 个方案');
+    });
+  });
+
+  /* 点赞 + 收藏 */
+  document.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like');
+    if(likeBtn){
+      var span = likeBtn.querySelector('span');
+      var n = parseInt(likeBtn.getAttribute('data-count'), 10);
+      if(likeBtn.classList.contains('liked')){
+        likeBtn.classList.remove('liked');
+        n = n - 1;
+        span.textContent = n;
+        likeBtn.setAttribute('data-count', n);
+        showToast('已取消点赞');
+      }else{
+        likeBtn.classList.add('liked');
+        n = n + 1;
+        span.textContent = n;
+        likeBtn.setAttribute('data-count', n);
+        showToast('感谢点赞，+1');
+      }
+      return;
+    }
+    var saveBtn = e.target.closest('.save');
+    if(saveBtn){
+      if(saveBtn.classList.contains('saved')){
+        saveBtn.classList.remove('saved');
+        saveBtn.textContent = '☆ 收藏';
+        showToast('已取消收藏');
+      }else{
+        saveBtn.classList.add('saved');
+        saveBtn.textContent = '★ 已收藏';
+        showToast('已加入收藏');
+      }
+    }
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.closest('.faq-item');
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 分享提示 */
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制，可粘贴分享给同事');
+      }).catch(function(){
+        showToast('分享链接：' + url);
+      });
+    }else{
+      showToast('分享链接：' + url);
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ toTop.classList.add('show'); } else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 导航高亮 */
+  var sections = document.querySelectorAll('section[id]');
+  var navLinks = document.querySelectorAll('#mainNav a[href^="#"]');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        navLinks.forEach(function(l){
+          l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id);
+        });
+      }
+    });
+  }, {rootMargin:'-45% 0px -50% 0px'});
+  sections.forEach(function(s){ io.observe(s); });
+})();
+</script>
+</body>
+</html>
